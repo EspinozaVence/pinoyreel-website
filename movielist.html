@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Movie List | PinoyReel</title>
+  <link rel="icon" type="image/png" href="favicon/logo.jpg">
+  <link rel="stylesheet" href="style.css?v=20261215-logo">
+</head>
+<body>
+<header class="navbar">
+  <div class="logo"><img class="logo-img" src="favicon/logo.jpg" alt="PinoyReel logo">PinoyReel</div>
+  <nav>
+    <a class="nav-btn " href="home.html">Home</a>
+    <a class="nav-btn active" href="movielist.html">Movie List</a>
+    <a class="nav-btn" id="adminNavLink" href="admin.html" hidden>Admin Panel</a>
+    <a class="nav-btn " href="reviews.html">Reviews</a>
+    <a class="nav-btn " href="account.html">Account</a>
+  </nav>
+  <!-- Login button: visible when logged out -->
+  <a id="loginBtn" class="login-btn" href="login.html">
+    Log in
+  </a>
+
+  <!-- Logout button: visible when logged in -->
+  <a id="logoutBtn" class="login-btn" href="#" hidden>
+    Log out
+  </a>
+</header>
+<main>
+<section class="page active-page movie-list-page">
+  <div class="page-title movie-list-heading">
+    <div class="movie-list-intro">
+      <p class="eyebrow">EXPLORE</p>
+      <h1>Movie List</h1>
+      <p>Discover popular Filipino movies and learn more about each one.</p>
+    </div>
+    <div class="movie-filters">
+      <div class="search-box">
+        <input id="movieSearch" type="search" placeholder="Search movies or actors..." aria-label="Search movies or actors">
+        <button type="button" aria-label="Search">🔍</button>
+      </div>
+      <select id="genreFilter" class="genre-filter" aria-label="Filter movies by genre">
+        <option value="all">All Genres</option>
+      </select>
+    </div>
+  </div>
+  <div id="movieGrid" class="movie-grid"></div>
+</section>
+<div id="movieModal" class="modal"><div class="modal-content movie-modal-content"><button class="close-btn" data-close="movieModal" aria-label="Close movie details">×</button><div id="movieDetails"></div></div></div>
+<div id="reviewModal" class="modal"><div class="modal-content small"><button class="close-btn" data-close="reviewModal">×</button><p class="eyebrow">YOUR OPINION</p><h2>Write a Review</h2>
+<form id="reviewForm"><label>Movie</label><select id="reviewMovie" required></select><label>Rating</label><select id="reviewRating" required><option value="">Choose a rating</option><option value="5">★★★★★ Excellent</option><option value="4">★★★★☆ Very Good</option><option value="3">★★★☆☆ Good</option><option value="2">★★☆☆☆ Fair</option><option value="1">★☆☆☆☆ Poor</option></select><label>Your review</label><textarea id="reviewText" rows="5" required placeholder="Share your thoughts..."></textarea><button class="primary-btn full" type="submit">Post Review</button></form></div></div>
+</main>
+
+<footer><p>© 2026 PinoyReel Reviews · Filipino Movie Review Website</p></footer>
+<script src="script.js?v=20261123-2"></script>
+</body>
+</html>

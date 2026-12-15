@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reviews | PinoyReel</title>
+  <link rel="icon" type="image/png" href="favicon/logo.jpg">
+  <link rel="stylesheet" href="style.css?v=20261215-logo">
+</head>
+<body>
+<header class="navbar">
+  <div class="logo"><img class="logo-img" src="favicon/logo.jpg" alt="PinoyReel logo">PinoyReel</div>
+  <nav>
+    <a class="nav-btn " data-public-nav href="home.html">Home</a>
+    <a class="nav-btn " data-public-nav href="movielist.html">Movie List</a>
+    <a class="nav-btn active" href="reviews.html">Reviews</a>
+    <a class="nav-btn " data-public-nav href="account.html">Account</a>
+    <a class="nav-btn" id="adminNavLink" href="admin.html" hidden>Admin Panel</a>
+  </nav>
+  <!-- Login button: visible when logged out -->
+  <a id="loginBtn" class="login-btn" href="login.html">
+    Log in
+  </a>
+
+  <!-- Logout button: visible when logged in -->
+  <a id="logoutBtn" class="login-btn" href="#" hidden>
+    Log out
+  </a>
+</header>
+<main>
+<section class="page active-page reviews-page">
+  <div class="page-title reviews-heading">
+    <div class="reviews-intro">
+      <p class="eyebrow">COMMUNITY</p>
+      <h1>Review List</h1>
+      <p>See what viewers think about Filipino movies.</p>
+    </div>
+    <div class="review-heading-tools">
+      <div class="search-box review-search-box">
+        <input type="search" id="reviewSearch" placeholder="Search movie reviews..." aria-label="Search movie reviews">
+        <button type="button" id="reviewSearchBtn" aria-label="Search reviews" title="Search">🔍</button>
+      </div>
+      <button id="writeReviewBtn" class="primary-btn">+ Write a Review</button>
+    </div>
+  </div>
+  <div id="reviewList" class="review-list"></div>
+</section>
+<div id="reviewModal" class="modal"><div class="modal-content small"><button class="close-btn" data-close="reviewModal">×</button><p class="eyebrow">YOUR OPINION</p><h2 id="reviewModalTitle">Write a Review</h2><form id="reviewForm"><label>Movie</label><select id="reviewMovie" required></select><label>Rating</label><select id="reviewRating" required><option value="">Choose a rating</option><option value="5">★★★★★ Excellent</option><option value="4">★★★★☆ Very Good</option><option value="3">★★★☆☆ Good</option><option value="2">★★☆☆☆ Fair</option><option value="1">★☆☆☆☆ Poor</option></select><label>Your review</label><textarea id="reviewText" rows="5" required placeholder="Share your thoughts..."></textarea><button id="reviewSubmitBtn" class="primary-btn full" type="submit">Post Review</button></form></div></div>
+</main>
+
+<footer><p>© 2026 PinoyReel Reviews · Filipino Movie Review Website</p></footer>
+<script>
+  // Opened from the Admin Panel: show only Reviews (plus Admin Panel and Log out).
+  if (new URLSearchParams(location.search).get('from') === 'admin') {
+    document.querySelectorAll('[data-public-nav]').forEach(function (link) { link.hidden = true; });
+  }
+</script>
+<script src="script.js?v=20261215-admin"></script>
+</body>
+</html>

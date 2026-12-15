@@ -1,0 +1,1028 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --dark: #111827;
+  --dark2: #1f2937;
+  --gold: #f5b942;
+  --cream: #fffaf0;
+  --light: #f5f6f8;
+  --muted: #6b7280;
+  --white: #ffffff;
+  --border: #e5e7eb;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--light);
+  color: var(--dark);
+  line-height: 1.6;
+}
+
+button, input, select, textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.navbar {
+  min-height: 74px;
+  padding: 0 7%;
+  background: var(--dark);
+  color: white;
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.logo {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--gold);
+  margin-right: auto;
+}
+
+.navbar nav {
+  display: flex;
+  gap: 8px;
+}
+
+.nav-btn {
+  background: transparent;
+  border: 0;
+  color: #d1d5db;
+  padding: 10px 13px;
+  border-radius: 8px;
+}
+
+.nav-btn:hover, .nav-btn.active {
+  color: white;
+  background: var(--dark2);
+}
+
+.login-btn, .primary-btn {
+  background: var(--gold);
+  color: #161616;
+  border: 0;
+  border-radius: 8px;
+  padding: 11px 19px;
+  font-weight: 700;
+}
+
+.secondary-btn {
+  background: white;
+  color: var(--dark);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 11px 19px;
+  font-weight: 700;
+}
+
+main {
+  max-width: 1200px;
+  margin: auto;
+  padding: 50px 25px 80px;
+}
+
+.page {
+  display: none;
+}
+
+.active-page {
+  display: block;
+}
+
+.hero {
+  background: var(--cream);
+  border-radius: 22px;
+  padding: 65px;
+  display: grid;
+  grid-template-columns: 1.4fr .8fr;
+  gap: 50px;
+  align-items: center;
+}
+
+.eyebrow {
+  color: #9a6900;
+  font-size: 12px;
+  letter-spacing: 2px;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+h1 {
+  font-size: clamp(38px, 6vw, 64px);
+  line-height: 1.05;
+  margin-bottom: 18px;
+}
+
+h1 span {
+  color: #b77b00;
+}
+
+.hero-text {
+  max-width: 600px;
+  color: var(--muted);
+  font-size: 18px;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.hero-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 20px;
+  box-shadow: 0 12px 30px rgba(0,0,0,.07);
+}
+
+.poster {
+  background: linear-gradient(135deg, #222, #555);
+  color: var(--gold);
+  border-radius: 13px;
+  min-height: 170px;
+  display: grid;
+  place-items: center;
+  font-size: 60px;
+}
+
+.large-poster {
+  height: 240px;
+}
+
+.hero-card h3 {
+  margin: 18px 0 5px;
+}
+
+.hero-card p {
+  color: var(--muted);
+}
+
+.section-heading {
+  margin: 55px 0 20px;
+}
+
+h2 {
+  font-size: 32px;
+}
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.feature-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  padding: 28px;
+  transition: .2s;
+}
+
+.feature-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px rgba(0,0,0,.07);
+}
+
+.feature-card span {
+  font-size: 34px;
+}
+
+.feature-card h3 {
+  margin: 12px 0 6px;
+}
+
+.feature-card p, .page-title p {
+  color: var(--muted);
+}
+
+.page-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 25px;
+  margin-bottom: 30px;
+}
+
+.page-title h1 {
+  font-size: 46px;
+  margin-bottom: 8px;
+}
+
+.search-box {
+  display: flex;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  overflow: hidden;
+  min-width: 290px;
+}
+
+.search-box input {
+  border: 0;
+  outline: 0;
+  padding: 12px 15px;
+  width: 100%;
+}
+
+.search-box button {
+  border: 0;
+  background: white;
+  padding: 0 14px;
+}
+
+.movie-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.movie-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  overflow: hidden;
+}
+
+.movie-card .poster {
+  border-radius: 0;
+  height: 210px;
+}
+
+.movie-body {
+  padding: 18px;
+}
+
+.movie-body h3 {
+  font-size: 21px;
+}
+
+.meta {
+  color: var(--muted);
+  font-size: 14px;
+  margin: 5px 0 12px;
+}
+
+.rating {
+  color: #c17c00;
+  font-weight: 800;
+}
+
+.movie-body button {
+  margin-top: 14px;
+  width: 100%;
+}
+
+.review-list {
+  display: grid;
+  gap: 17px;
+}
+
+.review-card {
+  background: white;
+  border: 1px solid var(--border);
+  padding: 22px;
+  border-radius: 14px;
+}
+
+.review-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.review-author {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.review-text {
+  margin-top: 12px;
+}
+
+.account-layout {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 30px;
+  align-items: start;
+}
+
+.account-card, .account-info {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 35px;
+}
+
+.account-card {
+  text-align: center;
+}
+
+.avatar {
+  width: 90px;
+  height: 90px;
+  margin: 0 auto 15px;
+  border-radius: 50%;
+  background: var(--gold);
+  display: grid;
+  place-items: center;
+  font-size: 38px;
+  font-weight: 800;
+}
+
+.account-card p {
+  color: var(--muted);
+  margin-bottom: 20px;
+}
+
+.info-box {
+  margin-top: 25px;
+  padding: 18px;
+  background: var(--cream);
+  border-radius: 10px;
+}
+
+.info-box strong, .info-box span {
+  display: block;
+}
+
+.info-box span {
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.62);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 50;
+}
+
+.modal.show {
+  display: flex;
+}
+
+.modal-content {
+  position: relative;
+  background: white;
+  border-radius: 17px;
+  width: min(700px, 100%);
+  max-height: 90vh;
+  overflow: auto;
+  padding: 35px;
+}
+
+.modal-content.small {
+  width: min(450px, 100%);
+}
+
+.close-btn {
+  position: absolute;
+  right: 18px;
+  top: 12px;
+  border: 0;
+  background: transparent;
+  font-size: 30px;
+}
+
+/* Movie details modal: keep all text below the poster, never over the image. */
+.movie-modal-content {
+  width: min(760px, 100%);
+  max-height: 92vh;
+  padding: 0;
+  overflow: auto;
+  background: #fff;
+}
+.movie-modal-content .close-btn {
+  position: sticky;
+  float: right;
+  top: 10px;
+  right: 12px;
+  z-index: 3;
+  margin: 8px 10px -48px 0;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.94);
+  box-shadow: 0 2px 10px rgba(0,0,0,.18);
+  line-height: 1;
+}
+.movie-detail-layout { display: flex; flex-direction: column; }
+.movie-detail-poster {
+  width: 100%;
+  height: clamp(260px, 55vh, 470px);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: #171923;
+}
+.movie-detail-poster img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+.movie-detail-poster span { font-size: 76px; color: var(--gold); }
+.movie-detail-info { padding: 26px 32px 32px; color: #252a36; }
+.movie-detail-info h2 { margin: 5px 0 16px; font-size: clamp(24px, 4vw, 32px); }
+.movie-detail-info p { margin: 10px 0; line-height: 1.6; overflow-wrap: anywhere; }
+.movie-detail-info .eyebrow { color: #a36d0b; font-weight: 800; letter-spacing: 2px; }
+@media (max-width: 600px) {
+  .modal { padding: 10px; }
+  .movie-detail-info { padding: 22px 20px 26px; }
+  .movie-detail-poster { height: min(58vh, 390px); }
+}
+
+label {
+  display: block;
+  font-weight: 700;
+  margin: 14px 0 6px;
+}
+
+input, select, textarea {
+  width: 100%;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  padding: 11px;
+  outline: none;
+}
+
+input:focus, select:focus, textarea:focus {
+  border-color: #c28a17;
+}
+
+.full {
+  width: 100%;
+  margin-top: 18px;
+}
+
+.form-note {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 12px;
+  text-align: center;
+}
+
+footer {
+  background: var(--dark);
+  color: #cbd5e1;
+  text-align: center;
+  padding: 25px;
+  font-size: 14px;
+}
+
+@media (max-width: 850px) {
+  .navbar {
+    padding: 12px 20px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .logo {
+    width: 100%;
+  }
+
+  .navbar nav {
+    overflow-x: auto;
+    width: 100%;
+  }
+
+  .login-btn {
+    position: absolute;
+    right: 20px;
+    top: 12px;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    padding: 35px 25px;
+  }
+
+  .feature-grid, .movie-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .page-title, .account-layout {
+    display: block;
+  }
+
+  .search-box {
+    margin-top: 20px;
+    min-width: 0;
+  }
+
+  .page-title .primary-btn {
+    margin-top: 15px;
+  }
+
+  .account-info {
+    margin-top: 20px;
+  }
+}
+
+@media (max-width: 500px) {
+  main {
+    padding: 30px 15px 60px;
+  }
+
+  h1 {
+    font-size: 40px;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+  }
+}
+/* PROFILE PICTURE */
+
+.profile-picture-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.profile-picture {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid #d99a21;
+}
+
+.avatar {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    background: #d99a21;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 45px;
+    font-weight: bold;
+    color: #222;
+    margin-bottom: 10px;
+}
+
+
+
+/* ===== PinoyReel Admin Panel additions (kept separate from existing styles) ===== */
+.admin-mark{font-size:10px;letter-spacing:1px;background:var(--gold);color:var(--dark);padding:4px 7px;border-radius:5px;vertical-align:middle;margin-left:8px}
+.admin-main{max-width:1450px}
+.admin-notice{background:#fff7df;border:1px solid #efd58d;color:#684900;padding:14px 18px;border-radius:10px;margin-bottom:22px}
+.admin-notice.error{background:#fff0f0;border-color:#f2b9b9;color:#991b1b}
+.admin-columns{display:grid;grid-template-columns:minmax(280px,.82fr) minmax(0,1.5fr);gap:24px;align-items:start}
+.admin-form-card,.admin-list-card{background:#fff;border:1px solid var(--border);border-radius:16px;padding:26px;min-width:0}
+.admin-form-card h2,.admin-list-card h2{font-size:25px;margin-bottom:16px}
+.admin-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.admin-form-actions,.admin-row-actions{display:flex;gap:8px;flex-wrap:wrap}
+.admin-form-actions{margin-top:20px}
+.admin-form-actions .primary-btn{margin-top:0}
+.admin-list-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
+.admin-count{background:#f3f4f6;border-radius:20px;padding:5px 11px;color:#4b5563;font-size:13px;white-space:nowrap}
+.admin-table-wrap{overflow-x:auto}
+.admin-table{width:100%;border-collapse:collapse;text-align:left}
+.admin-table th,.admin-table td{padding:13px 10px;border-bottom:1px solid var(--border);vertical-align:middle}
+.admin-table th{font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted)}
+.admin-table td small{display:block;color:var(--muted);margin-top:3px}
+.admin-table td:first-child{min-width:180px}
+.admin-delete{background:#fff1f2;border:1px solid #fecdd3;color:#be123c;border-radius:8px;padding:9px 12px;font-weight:700}
+.admin-edit{padding:9px 12px}
+@media(max-width:950px){.admin-columns{grid-template-columns:1fr}.admin-list-card{padding:18px}.admin-form-card{padding:22px}}
+@media(max-width:500px){.admin-fields{grid-template-columns:1fr}.admin-list-heading{align-items:flex-start;flex-direction:column}.admin-table th,.admin-table td{padding:10px 7px}}
+
+
+/* Admin poster upload additions */
+.admin-poster-preview-wrap{display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap;margin:12px 0}
+.admin-poster-preview{width:150px;max-height:220px;object-fit:cover;border-radius:10px;border:1px solid #ddd}
+.admin-row-poster{width:48px;height:68px;object-fit:cover;border-radius:6px;display:block}
+.admin-row-poster-fallback{width:48px;height:68px;display:grid;place-items:center;background:#eee;border-radius:6px;font-size:24px}
+.admin-help{font-size:.85rem;opacity:.78;margin:6px 0 12px}
+
+.poster img{width:100%;height:100%;object-fit:cover;display:block;border-radius:inherit}
+/* Remove underline from all PinoyReel navigation links */
+.navbar nav a,
+.navbar nav a:link,
+.navbar nav a:visited,
+.navbar nav a:hover,
+.navbar nav a:active,
+.navbar .login-btn {
+    text-decoration: none !important;
+}
+/* Remove underlines from ALL website links */
+a,
+a:link,
+a:visited,
+a:hover,
+a:active {
+    text-decoration: none !important;
+}
+/* Make sure hidden buttons stay hidden */
+[hidden] {
+    display: none !important;
+}
+/* Password field with eye icon */
+.password-field {
+    position: relative;
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+.password-field input {
+    width: 100%;
+    padding: 12px 45px 12px 12px;
+    box-sizing: border-box;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font-size: 20px;
+    padding: 5px;
+    color: #333;
+}
+
+.toggle-password:hover {
+    color: #d99a00;
+}
+/* Password visibility control: keep the eye inside the input on every screen. */
+.password-field {
+    position: relative;
+    display: block;
+    width: 100%;
+    margin: 0 0 20px;
+}
+.password-field input {
+    display: block;
+    width: 100%;
+    height: 48px;
+    box-sizing: border-box;
+    padding: 11px 48px 11px 12px;
+    margin: 0;
+}
+.password-field .toggle-password {
+    position: absolute;
+    top: 50%;
+    right: 10px;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    margin: 0;
+    padding: 6px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: #374151;
+    line-height: 1;
+    cursor: pointer;
+    z-index: 2;
+}
+.password-field .toggle-password:hover {
+    background: #f3f4f6;
+    color: #b77908;
+}
+.password-field .toggle-password svg {
+    display: block;
+    width: 21px;
+    height: 21px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+.account-card form > input {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+
+/* FINAL POSTER FIX: show the complete portrait poster instead of stretching it
+   across the full width of the movie-details modal. */
+.movie-modal-content .movie-detail-poster {
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  max-height: none;
+  padding: 18px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #171923;
+}
+.movie-modal-content .movie-detail-poster img {
+  display: block;
+  width: auto !important;
+  height: auto !important;
+  max-width: 100%;
+  max-height: 68vh;
+  object-fit: contain !important;
+  object-position: center;
+  margin: 0 auto;
+}
+/* Align Login and Create Account labels to the left */
+.auth-form label,
+.login-form label,
+.register-form label {
+    display: block;
+    width: 100%;
+    text-align: left;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+/* Align form fields */
+.auth-form input,
+.login-form input,
+.register-form input {
+    width: 100%;
+    box-sizing: border-box;
+}
+ /* Left-align all form labels */
+.auth-label {
+   display: block;
+   width: 100%;
+  text-align: left !important;
+  margin-bottom: 8px;
+  font-weight: bold;
+}
+
+ /* Input field sizing */
+.account-card form input {
+   width: 100%;
+   box-sizing: border-box;
+}
+    
+
+/* MOVIE LIST LAYOUT FIX: heading and filters on top, movie cards below */
+section.movie-list-page.active-page {
+  display: block !important;
+  width: 100%;
+  min-width: 0;
+}
+.movie-list-page .movie-list-heading {
+  display: flex !important;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  width: 100%;
+  gap: 24px;
+  margin: 0 0 30px;
+}
+.movie-list-page .movie-list-intro {
+  flex: 1 1 260px;
+  min-width: 220px;
+}
+.movie-list-page .movie-filters {
+  flex: 1 1 360px;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.movie-list-page .search-box {
+  flex: 1 1 240px;
+  min-width: 0;
+  margin: 0;
+}
+.movie-list-page .genre-filter {
+  flex: 0 1 180px;
+  width: auto;
+  min-width: 150px;
+  background: #fff;
+  color: var(--dark);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 12px;
+}
+.movie-list-page #movieGrid {
+  display: grid !important;
+  position: static !important;
+  clear: both;
+  width: 100%;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  margin: 0;
+}
+.movie-list-page #movieGrid > * {
+  min-width: 0;
+}
+@media (max-width: 850px) {
+  .movie-list-page .movie-list-heading {
+    display: flex !important;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .movie-list-page .movie-filters {
+    width: 100%;
+    flex: 1 1 auto;
+    justify-content: stretch;
+  }
+  .movie-list-page #movieGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 560px) {
+  .movie-list-page .movie-filters {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .movie-list-page .search-box,
+  .movie-list-page .genre-filter {
+    width: 100%;
+    flex: 1 1 auto;
+  }
+  .movie-list-page #movieGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* Admin movie search and genre filters */
+.admin-movie-filters {
+    display: grid;
+    grid-template-columns: minmax(180px, 1fr) minmax(150px, 220px);
+    gap: 12px;
+    margin: 18px 0;
+}
+.admin-movie-filters input,
+.admin-movie-filters select {
+    width: 100%;
+    min-width: 0;
+    padding: 12px 14px;
+    border: 1px solid var(--border, #dedee5);
+    border-radius: 9px;
+    background: #fff;
+    color: #252a36;
+    font: inherit;
+}
+.admin-movie-filters input:focus,
+.admin-movie-filters select:focus {
+    outline: 2px solid rgba(220, 164, 54, .25);
+    border-color: var(--gold, #dca436);
+}
+@media (max-width: 640px) {
+    .admin-movie-filters { grid-template-columns: 1fr; }
+}
+
+/* Reviews search and owner actions */
+/* Reviews heading and search bar: match the Movie List search design */
+.reviews-heading {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin-bottom: 30px;
+}
+.reviews-intro {
+  flex: 1 1 260px;
+  min-width: 220px;
+}
+.review-heading-tools {
+  flex: 1 1 330px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+  min-width: 0;
+}
+.review-heading-tools .review-search-box {
+  width: 100%;
+  max-width: 430px;
+  min-width: 0;
+  margin: 0;
+}
+.review-search-box button {
+  cursor: pointer;
+  font-size: 17px;
+}
+.review-search-box button:hover {
+  background: var(--cream);
+}
+@media (max-width: 850px) {
+  .reviews-heading {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .review-heading-tools {
+    width: 100%;
+    flex: 1 1 auto;
+    align-items: stretch;
+  }
+  .review-heading-tools .review-search-box {
+    max-width: none;
+  }
+  .review-heading-tools #writeReviewBtn {
+    align-self: flex-start;
+  }
+}
+.review-actions{display:flex;gap:9px;margin-top:16px;justify-content:flex-end}
+.danger-btn{background:#b42318;color:#fff;border:0;border-radius:8px;padding:10px 16px;font-weight:700;cursor:pointer}
+.danger-btn:hover{background:#8f1b13}
+@media(max-width:600px){.review-actions{justify-content:flex-start}}
+
+
+/* ===== PinoyReel logo: header badge + faded page watermark ===== */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo-img {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+  box-shadow: 0 0 0 2px var(--gold);
+}
+
+/* Faded logo behind all page content, visible to every user and admin */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: url("favicon/logo.jpg") center center / min(70vmin, 560px) no-repeat;
+  opacity: 0.09;
+}
+
+
+/* ===== Movie List cards: equal-size posters and aligned "View Movie" buttons ===== */
+.movie-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.movie-card .poster {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  height: 340px;
+  min-height: 0;
+  overflow: hidden;
+  background: #171923;
+}
+
+.movie-card .poster img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  display: block;
+}
+
+.movie-card .movie-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+}
+
+/* Push the button to the bottom so every card's button lines up in its row */
+.movie-card .movie-body button {
+  margin-top: auto;
+}
+
+.movie-card .movie-body .rating {
+  margin-bottom: 14px;
+}

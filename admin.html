@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel | PinoyReel</title>
+    <link rel="icon" type="image/png" href="favicon/logo.jpg">
+    <link rel="stylesheet" href="style.css?v=20261215-logo">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="logo"><img class="logo-img" src="favicon/logo.jpg" alt="PinoyReel logo">
+        PinoyReel <span class="admin-mark">ADMIN</span>
+    </div>
+
+    <nav>
+        <a class="nav-btn" href="reviews.html?from=admin">Reviews</a>
+        <a class="nav-btn active" href="admin.html">Admin Panel</a>
+
+        <!-- Only one Log out button -->
+        <a class="login-btn" href="#" id="adminLogoutBtn">
+            Log out
+        </a>
+    </nav>
+</header>
+
+<main class="admin-main">
+    <section class="page active-page">
+
+        <div class="page-title">
+            <div>
+                <p class="eyebrow">MANAGEMENT</p>
+                <h1>Admin Panel</h1>
+                <p>Add, edit, and remove movies from your PinoyReel database.</p>
+            </div>
+        </div>
+
+        <div id="adminNotice" class="admin-notice" role="status">
+            Checking administrator access…
+        </div>
+
+        <div id="adminWorkspace" hidden>
+
+            <div class="admin-columns">
+
+                <!-- Movie Editor -->
+                <section class="admin-form-card">
+                    <p class="eyebrow">MOVIE EDITOR</p>
+                    <h2 id="adminFormTitle">Add a Movie</h2>
+
+                    <form id="adminMovieForm">
+
+                        <input type="hidden" id="adminMovieId">
+
+                        <label for="adminTitle">Movie title *</label>
+                        <input id="adminTitle" maxlength="200" required>
+
+                        <div class="admin-fields">
+                            <div>
+                                <label for="adminYear">Year *</label>
+                                <input id="adminYear" type="number"
+                                    min="1888" max="2200" required>
+                            </div>
+
+                            <div>
+                                <label for="adminRating">Rating (0–5) *</label>
+                                <input id="adminRating" type="number"
+                                    min="0" max="5" step=".1"
+                                    value="0" required>
+                            </div>
+                        </div>
+
+                        <label for="adminGenre">Genre *</label>
+                        <input id="adminGenre" maxlength="120" required>
+
+                        <label for="adminActors">Actors *</label>
+                        <input id="adminActors" maxlength="255" required>
+
+                        <label for="adminPoster">
+                            Movie poster image (JPG, PNG, or WebP; max 5 MB)
+                        </label>
+                        <input id="adminPoster" type="file"
+                            accept="image/jpeg,image/png,image/webp">
+
+                        <div id="adminPosterPreviewWrap"
+                            class="admin-poster-preview-wrap" hidden>
+                            <img id="adminPosterPreview"
+                                class="admin-poster-preview"
+                                alt="Selected movie poster preview">
+
+                            <button type="button" id="adminRemovePoster"
+                                class="secondary-btn">
+                                Clear selected image
+                            </button>
+                        </div>
+
+                        <p class="admin-help">
+                            Leave this empty while editing to keep the current poster.
+                        </p>
+
+                        <label for="adminIcon">Fallback poster icon / emoji</label>
+                        <input id="adminIcon" maxlength="20" value="🎬">
+
+                        <label for="adminDescription">Description *</label>
+                        <textarea id="adminDescription" rows="5" required></textarea>
+
+                        <div class="admin-form-actions">
+                            <button class="primary-btn" type="submit"
+                                id="adminSaveBtn">
+                                Add Movie
+                            </button>
+
+                            <button class="secondary-btn" type="button"
+                                id="adminCancelBtn" hidden>
+                                Cancel Edit
+                            </button>
+                        </div>
+
+                    </form>
+                </section>
+
+                <!-- Movie Database -->
+                <section class="admin-list-card">
+
+                    <div class="admin-list-heading">
+                        <div>
+                            <p class="eyebrow">DATABASE</p>
+                            <h2>Manage Movies</h2>
+                        </div>
+
+                        <span id="adminMovieCount" class="admin-count">
+                            0 movies
+                        </span>
+                    </div>
+
+                    <div class="admin-movie-filters">
+                        <input type="search" id="adminMovieSearch"
+                            placeholder="Search movie title, actor, or genre..."
+                            aria-label="Search movies in admin panel">
+                        <select id="adminGenreFilter" aria-label="Filter movies by genre">
+                            <option value="all">All Genres</option>
+                        </select>
+                    </div>
+
+                    <div class="admin-table-wrap">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Poster</th>
+                                    <th>Movie</th>
+                                    <th>Year</th>
+                                    <th>Rating</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="adminMovieRows">
+                                <tr>
+                                    <td colspan="5">Loading…</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                </section>
+
+            </div>
+        </div>
+
+    </section>
+</main>
+
+<footer>
+    <p>© 2026 PinoyReel Reviews · Filipino Movie Review Website</p>
+</footer>
+
+<script src="admin.js?v=20261123-2"></script>
+
+</body>
+</html>

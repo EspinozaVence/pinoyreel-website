@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Account | PinoyReel</title>
+    <link rel="icon" type="image/png" href="favicon/logo.jpg">
+    <link rel="stylesheet" href="style.css?v=20261215-logo">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <header class="navbar">
+
+        <div class="logo"><img class="logo-img" src="favicon/logo.jpg" alt="PinoyReel logo">PinoyReel</div>
+
+        <nav>
+            <a class="nav-btn" href="home.html">Home</a>
+            <a class="nav-btn" href="movielist.html">Movie List</a>
+            <a class="nav-btn" href="reviews.html">Reviews</a>
+            <a class="nav-btn active" href="account.html">Account</a>
+        </nav>
+
+        <!-- Login / Logout Buttons -->
+        <div class="account-buttons">
+
+            <a
+                id="accountLogin"
+                class="primary-btn"
+                href="login.html"
+            >
+                Log in
+            </a>
+
+            <button
+                id="logoutBtn"
+                class="secondary-btn"
+                type="button"
+                hidden
+            >
+                Log out
+            </button>
+
+        </div>
+
+    </header>
+
+    <!-- Main Content -->
+    <main>
+
+        <section class="page active-page">
+
+            <div class="account-layout">
+
+                <!-- Profile Card -->
+                <div class="account-card">
+
+                    <p class="eyebrow">MY PROFILE</p>
+
+                    <!-- Profile Picture -->
+                    <div class="profile-picture-container">
+
+                        <img
+                            id="profilePreview"
+                            src=""
+                            alt="Profile Picture"
+                            class="profile-picture"
+                            hidden
+                        >
+
+                        <div class="avatar" id="avatarInitial">
+                            G
+                        </div>
+
+                    </div>
+
+                    <!-- Upload Picture -->
+                    <label for="profileUpload" class="secondary-btn">
+                        Choose Profile Picture
+                    </label>
+
+                    <input
+                        type="file"
+                        id="profileUpload"
+                        accept="image/png,image/jpeg,image/webp"
+                        hidden
+                    >
+
+                    <!-- Account Details -->
+                    <h2 id="accountName">Guest User</h2>
+
+                    <p id="accountEmail">
+                        Please log in to access your account.
+                    </p>
+
+                    <p id="accountAccess">
+                        You are currently browsing as a guest.
+                    </p>
+
+                </div>
+
+                <!-- Account Information -->
+                <div class="account-card">
+
+                    <p class="eyebrow">ACCOUNT INFORMATION</p>
+
+                    <h1>Your Movie Profile</h1>
+
+                    <p>
+                        Welcome to your PinoyReel account!
+                        Members can write reviews and share
+                        their opinions about Filipino movies.
+                    </p>
+
+                    <div class="account-info">
+
+                        <h3>Account Status</h3>
+
+                        <p id="accountStatus">
+                            You are currently browsing as a guest.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+
+        <p>
+            © 2026 PinoyReel Reviews · Filipino Movie Review Website
+        </p>
+
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

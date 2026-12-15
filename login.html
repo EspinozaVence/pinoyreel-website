@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Log in | PinoyReel</title>
+    <link rel="icon" type="image/png" href="favicon/logo.jpg">
+    <link rel="stylesheet" href="style.css?v=20261215-logo">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="logo"><img class="logo-img" src="favicon/logo.jpg" alt="PinoyReel logo">PinoyReel</div>
+        <nav>
+            <a class="nav-btn" href="home.html">Home</a>
+            <a class="nav-btn" href="movielist.html">Movie List</a>
+            <a class="nav-btn" href="reviews.html">Reviews</a>
+            <a class="nav-btn" href="account.html">Account</a>
+        </nav>
+        <a id="loginBtn" class="login-btn" href="login.html">Log in</a>
+    </header>
+
+    <main>
+        <section class="page active-page">
+
+            <div class="account-layout">
+
+                <div class="account-info">
+                    <p class="eyebrow">ACCOUNT</p>
+                    <h2>Welcome to PinoyReel</h2>
+                    <p>
+                        Create an account or log in to post movie reviews.
+                        Your account and reviews are stored in the
+                        PinoyReel database.
+                    </p>
+                </div>
+
+                <!-- LOGIN PANEL -->
+                <div class="account-card" id="loginPanel">
+
+                    <h2>Log in</h2>
+
+                    <form id="loginForm">
+
+                        <label class="auth-label" for="emailInput">
+                            Email
+                        </label>
+
+                        <input
+                            id="emailInput"
+                            type="email"
+                            required
+                            placeholder="you@example.com"
+                        >
+
+                        <label class="auth-label" for="passwordInput">
+                            Password
+                        </label>
+
+                        <div class="password-field">
+
+                            <input
+                                id="passwordInput"
+                                type="password"
+                                required
+                                placeholder="Enter password"
+                            >
+
+                            <button
+                                type="button"
+                                class="toggle-password"
+                                onclick="togglePassword('passwordInput', this)"
+                                aria-label="Show password"
+                                title="Show password">
+                                👁
+                            </button>
+
+                        </div>
+
+                        <button class="primary-btn full" type="submit">
+                            Log in
+                        </button>
+
+                    </form>
+
+                    <p class="form-note">
+                        New to PinoyReel?
+
+                        <button
+                            class="secondary-btn"
+                            type="button"
+                            data-show-register>
+                            Create an account
+                        </button>
+                    </p>
+
+                </div>
+
+                <!-- CREATE ACCOUNT PANEL -->
+<div class="account-card" id="registerPanel" hidden>
+
+    <h2>Create an account</h2>
+
+    <form id="registerForm">
+
+        <label class="auth-label" for="registerName">
+            Full name
+        </label>
+
+        <input
+            id="registerName"
+            type="text"
+            maxlength="100"
+            required
+            placeholder="Enter your name"
+        >
+
+        <label class="auth-label" for="registerEmail">
+            Email
+        </label>
+
+        <input
+            id="registerEmail"
+            type="email"
+            required
+            placeholder="you@example.com"
+        >
+
+        <label class="auth-label" for="registerPassword">
+            Password (minimum 8 characters)
+        </label>
+
+        <div class="password-field">
+            <input
+                id="registerPassword"
+                type="password"
+                minlength="8"
+                pattern="(?=.*[A-Z])(?=.*[0-9])(?=.*[^A-Za-z0-9]).{8,}"
+                title="Password must have at least 8 characters, one capital letter, one number, and one special character."
+                required
+                placeholder="Create a strong password"
+            >
+
+            <button
+                type="button"
+                class="toggle-password"
+                onclick="togglePassword('registerPassword', this)"
+                aria-label="Show password"
+                title="Show password">
+                👁
+            </button>
+        </div>
+
+        <p class="password-hint">
+            Must contain 8 characters, 1 capital letter,
+            1 number, and 1 special character.
+        </p>
+
+        <button class="primary-btn full" type="submit">
+            Create Account
+        </button>
+
+    </form>
+
+    <p class="form-note">
+        Already registered?
+
+        <button
+            class="secondary-btn"
+            type="button"
+            data-show-register>
+            Back to log in
+        </button>
+    </p>
+
+</div>
+            </div>
+
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 PinoyReel Reviews · Filipino Movie Review Website</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
